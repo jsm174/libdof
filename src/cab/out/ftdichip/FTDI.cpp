@@ -4,6 +4,9 @@
 #include <algorithm>
 #include <cstring>
 #include <chrono>
+#ifdef _WIN32
+#include <libusb-1.0/libusb.h>
+#endif
 
 namespace DOF
 {
@@ -20,6 +23,10 @@ FTDI::FTDI()
    {
       Log::Exception("Failed to initialize FTDI context");
    }
+#ifdef _WIN32
+   else
+      libusb_set_option(m_ftdiContext->usb_ctx, LIBUSB_OPTION_USE_USBDK);
+#endif
 }
 
 FTDI::~FTDI()
